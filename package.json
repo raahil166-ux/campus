@@ -1,0 +1,19 @@
+{
+  "name": "campusflow-backend",
+  "version": "1.0.0",
+  "description": "CampusFlow Node backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.0",
+    "express": "^4.18.2",
+    "mongoose": "^9.4.1",
+    "multer": "^2.1.1",
+    "pg": "^8.11.3",
+    "socket.io": "^4.8.3"
+  }
+}

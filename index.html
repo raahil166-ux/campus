@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow | Everything a student needs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#" class="logo">CampusFlow</a>
+      <nav id="mainNav" class="nav-row">
+        <button data-target="dashboard" class="tab-btn active">Home</button>
+        <button data-target="assignments" class="tab-btn">Assignments</button>
+        <button data-target="timetable" class="tab-btn">Timetable</button>
+        <button data-target="announcements" class="tab-btn">Announcements</button>
+        <button data-target="events" class="tab-btn">Events</button>
+        <button data-target="profile" class="tab-btn">Profile</button>
+        <button data-target="admin" class="tab-btn">Admin</button>
+      </nav>
+      <div class="actions">
+        <button id="darkModeToggle" class="icon-btn"><i data-lucide="moon"></i></button>
+        <button id="logoutBtn" class="cta-btn hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="landingSection">
+      <div class="hero-container">
+        <div class="hero-text">
+          <h1 class="hero-title">Your Campus.<br>Simplified.</h1>
+          <p class="hero-subtitle">The all-in-one platform for students and educators. Elevate your academic experience with powerful, intuitive tools.</p>
+          <button id="getStartedBtn" class="primary-btn hero-btn">Get Started</button>
+        </div>
+        <div class="hero-visual">
+          <div class="mockup-window">
+             <div class="mockup-header"><span></span><span></span><span></span></div>
+             <div class="mockup-body">
+               <div class="mockup-sidebar"></div>
+               <div class="mockup-content">
+                 <div class="mockup-card"></div>
+                 <div class="mockup-card"></div>
+                 <div class="mockup-card wide"></div>
+               </div>
+             </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="container feature-row">
+        <div class="feature"><i data-lucide="calendar"></i><h3>Schedules</h3><p>Never miss a class</p></div>
+        <div class="feature"><i data-lucide="book-open"></i><h3>Assignments</h3><p>Track your deadlines</p></div>
+        <div class="feature"><i data-lucide="bell"></i><h3>Alerts</h3><p>Real-time notifications</p></div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="loginSection">
+      <div class="container auth-card login-upgrade">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Log in to access your dashboard.</p>
+        <form id="loginForm" class="panel form-panel">
+          <label for="email">Username / Email</label>
+          <input id="email" name="email" type="text" placeholder="Username or Email" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Password" required />
+
+          <div class="role-selection">
+            <label>Select Role:</label>
+            <label><input type="radio" name="role" value="student" checked /> Student</label>
+            <label><input type="radio" name="role" value="admin" /> Admin</label>
+          </div>
+
+          <button type="submit" class="primary-btn">Login</button>
+          <p id="loginMessage" class="helper-text"></p>
+          <p class="register-link">New user? <a href="#" id="registerLink">Register</a></p>
+        </form>
+
+        <form id="registerForm" class="panel form-panel hidden">
+          <h3>Create your account</h3>
+          <label for="registerName">Name</label>
+          <input id="registerName" name="name" type="text" placeholder="Full name" required />
+
+          <label for="registerEmail">Email</label>
+          <input id="registerEmail" name="email" type="email" placeholder="Email" required />
+
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" name="password" type="password" placeholder="Password" required />
+
+          <div class="role-selection">
+            <label>Select Role:</label>
+            <label><input type="radio" name="registerRole" value="student" checked /> Student</label>
+            <label><input type="radio" name="registerRole" value="admin" /> Admin</label>
+          </div>
+
+          <button type="submit" class="primary-btn">Register</button>
+          <p id="registerMessage" class="helper-text"></p>
+          <p class="register-link">Already registered? <a href="#" id="backToLoginLink">Login</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section hidden" id="dashboard">
+      <div class="container">
+        <div class="dashboard-header">
+          <div class="dashboard-brand">☰ CampusFlow</div>
+          <div class="dashboard-icons">
+            <span class="icon">🔍</span>
+            <span class="icon notification" id="bellIcon">🔔<span id="notifBadge" class="badge">3</span></span>
+            <span class="icon">👤</span>
+            <div id="notifDropdown" class="notif-dropdown hidden">
+              <ul id="notifList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="greeting">👋 Hello, Raahil!</div>
+
+        <div class="quick-stats">
+          <div class="stat-card">📊 Attendance: <strong id="quickAttendance">78%</strong></div>
+          <div class="stat-card">📊 Tasks: <strong id="quickTasks">4 Pending</strong></div>
+        </div>
+
+        <h2>Dashboard</h2>
+        <div class="cards dashboard-cards">
+          <article class="card">
+            <h3>Today's Schedule</h3>
+            <ul id="todaySchedule"></ul>
+          </article>
+          <article class="card">
+            <h3>📚 Assignments</h3>
+            <ul id="dashboardAssignmentsList"></ul>
+          </article>
+          <article class="card urgent-tasks-card">
+            <h3>⚠️ Urgent Tasks</h3>
+            <ul id="urgentTasksList"></ul>
+          </article>
+          <article class="card">
+            <h3>Announcements</h3>
+            <ul id="dashboardAnnouncements"></ul>
+          </article>
+          <article class="card urgent-announcements-card">
+            <h3>🔴 Urgent Alerts</h3>
+            <ul id="urgentAnnouncementsList" class="list" style="padding-left:0; list-style:none;"></ul>
+          </article>
+          <article class="card attendance-card">
+            <h3>Attendance Overview</h3>
+            <div class="attendance-stats">
+              <div class="progress-bar" id="attendanceBar"></div>
+              <p id="attendanceText"></p>
+            </div>
+          </article>
+        </div>
+
+        <article class="card recommended-card">
+          <h3>🎯 Recommended</h3>
+          <p id="recommendedText">Join Tech Fest – 5 seats left!</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section hidden" id="assignments">
+      <div class="container">
+        <h2>Assignments</h2>
+        <table class="assignment-table">
+          <thead>
+            <tr><th>Subject</th><th>Title</th><th>Due Date</th><th>Status</th><th>Upload</th></tr>
+          </thead>
+          <tbody id="assignmentsTable"></tbody>
+        </table>
+        
+        <div class="assignment-announcements" style="margin-top: 2rem;">
+          <h3>Assignment Announcements & Notices</h3>
+          <ul id="assignmentAnnouncementsList" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="assignmentDetails">
+      <div class="container">
+        <div class="detail-header">
+          <button id="backToAssignments" class="secondary-btn">← Back to Assignments</button>
+          <h2 id="detailTitle">Marketing Case Study</h2>
+        </div>
+
+        <div class="detail-meta">
+          <p>📅 Due: <strong id="detailDue">April 5</strong></p>
+          <p>👨‍🏫 Faculty: <strong id="detailFaculty">Mr. X</strong></p>
+          <p>📝 Description:</p>
+          <p id="detailDescription">Analyze market trends…</p>
+          <p>📎 Attachments:</p>
+          <a id="detailAttachment" class="secondary-btn" href="#">Download PDF</a>
+        </div>
+
+        <div class="detail-upload">
+          <p>⬆️ Upload Submission (Photo or File)</p>
+          <input id="submissionFile" type="file" accept="image/*,application/pdf" capture="environment" />
+          <button id="submitAssignmentBtn" class="primary-btn">Submit</button>
+          <p>Status: <span id="detailStatus" class="status-tag pending">🔴 Not Submitted</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="timetable">
+      <div class="container">
+        <div class="detail-header">
+          <button id="backFromTimetable" class="secondary-btn">← Timetable</button>
+          <h2>Timetable</h2>
+        </div>
+        <div class="toggle-row">
+          <button id="toggleWeekly" class="secondary-btn active">Weekly</button>
+          <button id="toggleDaily" class="secondary-btn">Daily</button>
+        </div>
+        <div class="today-block">
+          <p>Today (Highlighted)</p>
+          <ul id="todayEvents"></ul>
+        </div>
+        <p class="countdown">⏰ Next Class Countdown: <span id="nextClassCountdown">Loading...</span></p>
+        <div class="timetable-grid" id="timetableGrid"></div>
+        
+        <div class="academic-announcements" style="margin-top: 2rem;">
+          <h3>Academic Announcements</h3>
+          <ul id="academicAnnouncementsList" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="announcementDetails">
+      <div class="container">
+        <div class="detail-header">
+          <button id="backFromAnnouncement" class="secondary-btn">← Announcement</button>
+          <h2 id="announcementTitle">📢 Announcement</h2>
+        </div>
+        <p id="announcementTime" class="muted">🕒 just now</p>
+        <p><strong>Details:</strong></p>
+        <p id="announcementBody">...</p>
+        <p>📎 Attachments</p>
+        <a id="announcementAttachment" class="secondary-btn" href="#" target="_blank">View Notice</a>
+      </div>
+    </section>
+
+    <section class="section hidden" id="announcements">
+      <div class="container">
+        <h2>Announcements</h2>
+        <div class="filter-controls">
+          <button data-filter="all" class="filter-btn active">All</button>
+          <button data-filter="academic" class="filter-btn">Academic</button>
+          <button data-filter="events" class="filter-btn">Events</button>
+          <button data-filter="urgent" class="filter-btn">Urgent</button>
+          <button data-filter="assignments" class="filter-btn">Assignments</button>
+        </div>
+        <ul id="allAnnouncements" class="list"></ul>
+      </div>
+    </section>
+
+    <section class="section hidden" id="events">
+      <div class="container">
+        <div class="detail-header">
+          <button id="backFromEvents" class="secondary-btn">← Events</button>
+          <h2>Events</h2>
+        </div>
+        <div id="eventsList" class="cards events-cards"></div>
+        <div class="event-announcements" style="margin-top: 2rem;">
+          <h3>Event Announcements</h3>
+          <ul id="eventAnnouncementsList" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="profile">
+      <div class="container">
+        <h2>Profile</h2>
+        <div class="profile-grid">
+          <div class="panel">
+            <h3>Student Information</h3>
+            <p id="profileName"></p>
+            <p id="profileEmail"></p>
+          </div>
+          <div class="panel">
+            <h3>Attendance</h3>
+            <p id="profileAttendance"></p>
+            <div class="progress-track"><div id="profileAttendanceBar" class="progress-fill"></div></div>
+          </div>
+          <div class="panel">
+            <h3>Performance</h3>
+            <p>GPA: <span id="profileGpa"></span></p>
+            <div class="progress-track"><div id="gpaBar" class="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="admin">
+      <div class="container">
+        <h2>Admin Dashboard</h2>
+        <div class="quick-stats">
+          <div class="stat-card">📊 Total Students: <strong id="adminStudents">500</strong></div>
+          <div class="stat-card">📄 Assignments Active: <strong id="adminAssignments">12</strong></div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel">
+            <h3>Upload Announcement</h3>
+            <label>Title</label>
+            <input id="adminAnnouncementTitle" />
+            <label>Select Group</label>
+            <select id="adminAnnouncementType">
+              <option value="academic">Academic</option>
+              <option value="assignments">Assignments</option>
+              <option value="events">Events</option>
+              <option value="urgent">Urgent</option>
+            </select>
+            <label>Description</label>
+            <textarea id="adminAnnouncementBody"></textarea>
+            <button id="postAnnouncementBtn" class="primary-btn">Post</button>
+            <p id="adminAnnouncementMessage" class="helper-text"></p>
+          </div>
+          <div class="panel">
+            <h3>Create Assignment</h3>
+            <label>Subject</label>
+            <input id="adminAssignSubject" />
+            <label>Deadline</label>
+            <input id="adminAssignDeadline" type="date" />
+            <label>Upload File</label>
+            <input id="adminAssignFile" type="file" />
+            <button id="createAssignmentBtn" class="primary-btn">Create</button>
+            <p id="adminAssignmentMessage" class="helper-text"></p>
+          </div>
+          <div class="panel">
+            <h3>Create Event</h3>
+            <label>Title</label>
+            <input id="adminEventTitle" />
+            <label>Date</label>
+            <input id="adminEventDate" type="date" />
+            <label>Location</label>
+            <input id="adminEventLocation" />
+            <label>Building Capacity</label>
+            <input id="adminEventCapacity" type="number" />
+            <label>Description</label>
+            <textarea id="adminEventDescription"></textarea>
+            <button id="createEventBtn" class="primary-btn">Add Event</button>
+            <p id="adminEventMessage" class="helper-text"></p>
+          </div>
+          <div class="panel">
+            <h3>Add to Timetable</h3>
+            <label>Subject</label>
+            <input id="adminTimeSubject" />
+            <label>Faculty</label>
+            <input id="adminTimeFaculty" />
+            <label>Day of Week</label>
+            <select id="adminTimeDay">
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option>
+            </select>
+            <label>Time Slot</label>
+            <input id="adminTimeSlot" placeholder="e.g. 09:00-10:00" />
+            <button id="createTimetableBtn" class="primary-btn">Add Class</button>
+            <p id="adminTimetableMessage" class="helper-text"></p>
+          </div>
+        </div>
+        
+        <div class="panel" style="margin-top: 1.5rem; overflow-x: auto;">
+          <h3>📥 Student Submissions</h3>
+          <table class="assignment-table" style="min-width: 600px; width: 100%;">
+            <thead>
+              <tr><th>Student</th><th>Assignment</th><th>Submitted At</th><th>File</th></tr>
+            </thead>
+            <tbody id="adminSubmissionsTable">
+              <tr><td colspan="4">Loading submissions...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2>Core Features</h2>
+        <ul class="checklist">
+          <li>Unified student dashboard</li>
+          <li>Smart reminders for deadlines</li>
+          <li>Real-time announcements</li>
+          <li>Event registration system</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="wow">
+      <div class="container">
+        <h2>WOW Factor</h2>
+        <ul class="checklist">
+          <li>🔔 Smart notifications (e.g., assignment due in 2 hours)</li>
+          <li>📊 Progress bars for subjects</li>
+          <li>🌙 Dark mode</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bottom-btn active" data-target="dashboard">🏠 Home</button>
+    <button class="bottom-btn" data-target="assignments">📚 Assignments</button>
+    <button class="bottom-btn" data-target="timetable">📅 Timetable</button>
+    <button class="bottom-btn" data-target="events">🎉 Events</button>
+    <button class="bottom-btn" data-target="profile">👤 Profile</button>
+    <button class="bottom-btn tab-btn" data-target="admin" style="display: none;">⚙️ Admin</button>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 CampusFlow • Everything a student needs in one place.</p>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="script.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
